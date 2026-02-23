@@ -13,7 +13,7 @@ source("code/0-setup.R")
 
 # Call individual code files ----------------------------------------------
 
-# source("code/1-bulk-submissions.R")
-# source("code/2-exhibit21.R")
+source("code/1-bulk-submissions.R")
+source("code/2-exhibit21.R")
 
 message("Build complete.")

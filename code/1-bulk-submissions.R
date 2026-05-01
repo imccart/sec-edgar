@@ -2,41 +2,20 @@
 
 ## Author:        Ian McCarthy
 ## Date Created:  2/20/2026
-## Description:   Download EDGAR bulk submissions, filter to healthcare SIC codes
-##                (8000-8099), and extract entity-level metadata.
+## Description:   Filter EDGAR bulk submissions to healthcare SIC codes
+##                (8000-8099) and extract entity-level metadata.
+##                Download step moved to research-data/_data-pull/download-sec-edgar.R.
 
 
 # Paths -------------------------------------------------------------------
 
 raw_dir     <- "data/input/sec-edgar"
-zip_file    <- file.path(raw_dir, "submissions.zip")
 extract_dir <- file.path(raw_dir, "submissions")
 output_file <- "data/output/edgar-healthcare-filers.csv"
 
-
-# Download ----------------------------------------------------------------
-
-if (!file.exists(zip_file)) {
-  message("Downloading EDGAR bulk submissions (~1.4 GB)...")
-  resp <- request("https://www.sec.gov/Archives/edgar/daily-index/bulkdata/submissions.zip") %>%
-    req_headers(`User-Agent` = "HealthcareAtlas research@emory.edu") %>%
-    req_timeout(1200) %>%
-    req_perform(path = zip_file)
-  message("Download complete.")
-} else {
-  message("submissions.zip already exists, skipping download.")
-}
-
-
-# Unzip -------------------------------------------------------------------
-
 if (!dir.exists(extract_dir)) {
-  message("Extracting submissions.zip (this may take several minutes)...")
-  dir.create(extract_dir, recursive = TRUE)
-  unzip(zip_file, exdir = extract_dir)
-  message("Extraction complete.")
-} else {
-  message("Submissions already extracted, skipping.")
+  stop("Submissions not found at ", extract_dir,
+       ". Run research-data/_data-pull/download-sec-edgar.R first.")
 }
 
 
